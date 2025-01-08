@@ -17,3 +17,10 @@ UPDATE TEMP_USER
    SET SEQ = ROWNUM;
 ```
 
+## <PK제약조건 추가하기>
+```
+ALTER TABLE dbo.test_table 
+  ADD CONSTRAINT customer_id_pk PRIMARY KEY (customer_id);
+```
+
+
