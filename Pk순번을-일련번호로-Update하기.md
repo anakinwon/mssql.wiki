@@ -2,12 +2,12 @@
 
 ## <MS-SQL 버전>
 ```
-with tmp_table as (
-    select customer_id, ROW_NUMBER() OVER(ORDER BY customer_id) as RN
-      from dbo.test_table
+WITH tmp_table AS (
+    SELECT customer_id, ROW_NUMBER() OVER(ORDER BY customer_id) AS RN
+      FROM dbo.test_table
 )
-update tmp_table
-   set customer_id = RN;
+UPDATE tmp_table
+   SET customer_id = RN;
 ```
 
 
