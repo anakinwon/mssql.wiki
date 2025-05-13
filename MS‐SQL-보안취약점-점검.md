@@ -151,37 +151,25 @@ td
 	border:.5pt solid windowtext;
 	white-space:normal;}
 .xl77
-	{text-align:center;
-	vertical-align:middle;
-	border:.5pt solid windowtext;
-	background:#E2EFDA;
-	mso-pattern:black none;}
-.xl78
 	{text-align:left;
 	vertical-align:middle;}
-.xl79
+.xl78
 	{text-align:left;
 	vertical-align:middle;
 	border:.5pt solid windowtext;
 	white-space:normal;}
-.xl80
-	{text-align:center;
-	vertical-align:middle;
-	border:.5pt solid windowtext;
-	white-space:normal;}
-.xl81
+.xl79
 	{text-align:left;
 	vertical-align:middle;
 	border-top:.5pt solid windowtext;
 	border-right:none;
 	border-bottom:.5pt solid windowtext;
 	border-left:.5pt solid windowtext;}
-.xl82
+.xl80
 	{vertical-align:middle;
-	border-top:.5pt solid windowtext;
-	border-right:none;
-	border-bottom:.5pt solid windowtext;
-	border-left:none;}
+	border:.5pt solid windowtext;
+	background:#E2EFDA;
+	mso-pattern:black none;}
 ruby
 	{ruby-align:left;}
 rt
@@ -201,9 +189,8 @@ rt
 <body link="#0563C1" vlink="#954F72">
 
 
-MSSQL 항목 | 점검 방법(인터뷰리스트 참고) |  
--- | -- | --
-hostname2
+# | MSSQL 항목 | 점검 방법(인터뷰리스트   참고) | hostname2
+-- | -- | -- | --
 1 | 기본 계정의 패스워드, 정책 등을   변경하여 사용 | [sa 계정의 패스워드 설정 여부 확인]     1) Select name, password from sys.syslogins where name='sa'          2) SA계정 패스워드 복잡도 설정 여부     [답변예시]     sa 계정의 패스워드를 특수문자 / 영문대소문자 / 숫자를 3가지 조합으로 8자리 이상 사용 |  
 2 | 데이터베이스의 불필요 계정을   제거하거나, 잠금설정 후 사용 | [계정 확인]     1) SELECT TOP (@cnt) @name= NAME FROM SYS.SYSLOGINS ORDER BY NAME          2) 계정별 사용 용도 및 목적 |  
 3 | 패스워드의 사용기간 및 복잡도를 기관   정책에 맞도록 설정 | [암호 정책 및 설정 현황]     1) SELECT Name, is_expiration_checked, is_disabled, IS_POLICY_CHECKED from   sys.sql_logins where type='S';          2) 계정관리 솔루션 등에서 패스워드 규칙 설정 |  
