@@ -1,4 +1,6 @@
 <Table 생성>
+
+```
 ```
 SET QUOTED_IDENTIFIER ON
 GO
@@ -55,9 +57,8 @@ GO
 
 EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'사용자제품조회이력' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H'
 GO
-
 ```
-
+```
 
 
 <샘플데이터 생성 프로시저>
