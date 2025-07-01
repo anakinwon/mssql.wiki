@@ -1,10 +1,5 @@
 <Table 생성>
-
 ```
-```
-SET QUOTED_IDENTIFIER ON
-GO
-
 CREATE TABLE [dbo].[MST_USR_PRD_INQIRE_H](
 	[USR_NO] [int] NOT NULL,
 	[PRD_INQIRE_DTM] [datetime] NOT NULL,
@@ -22,42 +17,6 @@ CREATE TABLE [dbo].[MST_USR_PRD_INQIRE_H](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [dbo].[MST_USR_PRD_INQIRE_H] ADD  DEFAULT ('ADMIN') FOR [CRTR_ID]
-GO
-
-ALTER TABLE [dbo].[MST_USR_PRD_INQIRE_H] ADD  DEFAULT (getdate()) FOR [CREAT_DTM]
-GO
-
-ALTER TABLE [dbo].[MST_USR_PRD_INQIRE_H] ADD  DEFAULT ('ADMIN') FOR [UPUSR_ID]
-GO
-
-ALTER TABLE [dbo].[MST_USR_PRD_INQIRE_H] ADD  DEFAULT (getdate()) FOR [UPDDE_DTM]
-GO
-
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'사용자번호' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'USR_NO'
-GO
-
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'상품조회일시' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'PRD_INQIRE_DTM'
-GO
-
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'상품코드' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'PRD_CD'
-GO
-
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'생성자ID' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'CRTR_ID'
-GO
-
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'생성일시' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'CREAT_DTM'
-GO
-
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'수정자ID' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'UPUSR_ID'
-GO
-
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'수정일시' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'UPDDE_DTM'
-GO
-
-EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'사용자제품조회이력' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H'
-GO
-```
 ```
 
 
