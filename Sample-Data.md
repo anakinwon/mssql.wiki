@@ -1,69 +1,63 @@
 <Table 생성>
 ```
-`USE [db_mst]`
-`GO`
+SET QUOTED_IDENTIFIER ON
+GO
 
-`/****** Object:  Table [dbo].[MST_USR_PRD_INQIRE_H]    Script Date: 2025-07-01 오후 4:43:06 ******/`
-`SET ANSI_NULLS ON`
-`GO`
+CREATE TABLE [dbo].[MST_USR_PRD_INQIRE_H](
+	[USR_NO] [int] NOT NULL,
+	[PRD_INQIRE_DTM] [datetime] NOT NULL,
+	[PRD_CD] [varchar](30) NOT NULL,
+	[CRTR_ID] [varchar](20) NOT NULL,
+	[CREAT_DTM] [datetime] NOT NULL,
+	[UPUSR_ID] [varchar](20) NOT NULL,
+	[UPDDE_DTM] [datetime] NOT NULL,
+ CONSTRAINT [MST_USR_PRD_INQIRE_H_PK] PRIMARY KEY CLUSTERED 
+(
+	[USR_NO] ASC,
+	[PRD_INQIRE_DTM] ASC,
+	[PRD_CD] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
 
-`SET QUOTED_IDENTIFIER ON`
-`GO`
+ALTER TABLE [dbo].[MST_USR_PRD_INQIRE_H] ADD  DEFAULT ('ADMIN') FOR [CRTR_ID]
+GO
 
-`CREATE TABLE [dbo].[MST_USR_PRD_INQIRE_H](`
-	`[USR_NO] [int] NOT NULL,`
-	`[PRD_INQIRE_DTM] [datetime] NOT NULL,`
-	`[PRD_CD] [varchar](30) NOT NULL,`
-	`[CRTR_ID] [varchar](20) NOT NULL,`
-	`[CREAT_DTM] [datetime] NOT NULL,`
-	`[UPUSR_ID] [varchar](20) NOT NULL,`
-	`[UPDDE_DTM] [datetime] NOT NULL,`
- `CONSTRAINT [MST_USR_PRD_INQIRE_H_PK] PRIMARY KEY CLUSTERED `
-`(`
-	`[USR_NO] ASC,`
-	`[PRD_INQIRE_DTM] ASC,`
-	`[PRD_CD] ASC`
-`)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]`
-`) ON [PRIMARY]`
-`GO`
+ALTER TABLE [dbo].[MST_USR_PRD_INQIRE_H] ADD  DEFAULT (getdate()) FOR [CREAT_DTM]
+GO
 
-`ALTER TABLE [dbo].[MST_USR_PRD_INQIRE_H] ADD  DEFAULT ('ADMIN') FOR [CRTR_ID]`
-`GO`
+ALTER TABLE [dbo].[MST_USR_PRD_INQIRE_H] ADD  DEFAULT ('ADMIN') FOR [UPUSR_ID]
+GO
 
-`ALTER TABLE [dbo].[MST_USR_PRD_INQIRE_H] ADD  DEFAULT (getdate()) FOR [CREAT_DTM]`
-`GO`
+ALTER TABLE [dbo].[MST_USR_PRD_INQIRE_H] ADD  DEFAULT (getdate()) FOR [UPDDE_DTM]
+GO
 
-`ALTER TABLE [dbo].[MST_USR_PRD_INQIRE_H] ADD  DEFAULT ('ADMIN') FOR [UPUSR_ID]`
-`GO`
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'사용자번호' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'USR_NO'
+GO
 
-`ALTER TABLE [dbo].[MST_USR_PRD_INQIRE_H] ADD  DEFAULT (getdate()) FOR [UPDDE_DTM]`
-`GO`
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'상품조회일시' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'PRD_INQIRE_DTM'
+GO
 
-`EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'사용자번호' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'USR_NO'`
-`GO`
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'상품코드' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'PRD_CD'
+GO
 
-`EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'상품조회일시' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'PRD_INQIRE_DTM'`
-`GO`
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'생성자ID' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'CRTR_ID'
+GO
 
-`EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'상품코드' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'PRD_CD'`
-`GO`
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'생성일시' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'CREAT_DTM'
+GO
 
-`EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'생성자ID' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'CRTR_ID'`
-`GO`
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'수정자ID' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'UPUSR_ID'
+GO
 
-`EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'생성일시' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'CREAT_DTM'`
-`GO`
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'수정일시' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'UPDDE_DTM'
+GO
 
-`EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'수정자ID' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'UPUSR_ID'`
-`GO`
-
-`EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'수정일시' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H', @level2type=N'COLUMN',@level2name=N'UPDDE_DTM'`
-`GO`
-
-`EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'사용자제품조회이력' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H'`
-`GO`
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'사용자제품조회이력' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'MST_USR_PRD_INQIRE_H'
+GO
 
 ```
+
 
 
 <샘플데이터 생성 프로시저>
