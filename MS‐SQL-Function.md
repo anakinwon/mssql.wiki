@@ -31,7 +31,7 @@ SELECT temp_data.dbo.FN_MASK_NM('홍동')
      , temp_data.dbo.FN_MASK_NM('홍길길길동동동') 
      , temp_data.dbo.FN_MASK_NM('홍 길 동') 
      ;
-
+```
 
 ## ID 마스킹
    - id : aabbccdd -> aa / 앞에 두 글자 노출, 나머지는 ****(4개)로 노출(자릿수를 알아볼수 없도록)
@@ -63,16 +63,6 @@ AS
          END;
      RETURN @RTNVALUE;
  END;
-
-SELECT [dbo].[FN_MASK_ID]('anakin12345')
-     , [dbo].[FN_MASK_ID]('testid123234')
-     , [dbo].[FN_MASK_ID]('341324sfgsg')
-     , [dbo].[FN_MASK_ID]('fgfdsgdfg454545')
-     , [dbo].[FN_MASK_ID]('hjhg2234')
-     , [dbo].[FN_MASK_ID]('qweqwe12312')
-     , [dbo].[FN_MASK_ID]('fhkfgj1333')
-     ;
-
 ```
 
 ## 아이디 마스킹 사용법
