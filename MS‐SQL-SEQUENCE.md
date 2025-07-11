@@ -1,0 +1,25 @@
+# DB-Sequence
+
+<시퀀스 목록>
+```
+01. ADM_INSTL_ESTMT_SEQ01
+
+```
+<시퀀스 생성>
+```
+CREATE SEQUENCE ADM_INSTL_ESTMT_SEQ01
+	START WITH 1
+	INCREMENT BY 1
+	 -- MINVALUE 1
+	NO MAXVALUE
+	NO CACHE ;
+```
+
+-- 시퀀스 채번
+```
+SELECT (next value for ADM_INSTL_ESTMT_SEQ01) ;
+```
+-- 시퀀스 초기화
+```
+ALTER SEQUENCE ADM_INSTL_ESTMT_SEQ01  RESTART WITH 1 ;
+```
