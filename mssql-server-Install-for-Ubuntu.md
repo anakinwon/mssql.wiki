@@ -34,7 +34,11 @@ For more information, see
 
 ```sh
 sudo apt-get update
+```
+```sh
 sudo apt-get install mssql-server
+```
+```sh
 sudo apt-get install mssql-tools unixodbc-dev
 ```
 
