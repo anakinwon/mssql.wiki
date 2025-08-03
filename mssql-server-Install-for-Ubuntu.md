@@ -71,6 +71,27 @@ systemctl status mssql-server --no-pager
 # Service should be active
 ```
 
+- Chect the listening port for MSSQL server
+
+```sh
+sudo netstat -tnlp | grep sqlservr
+```
+
+- Open up the firewall port 1433 to connect remotely
+allow ssh and enable  firewall
+```sh
+sudo ufw allow 23
+```
+```sh
+sudo ufw allow 1433
+```
+```sh
+sudo ufw enable
+```
+
+
+
+
 ## Using the database locally
 
 ### Connect locally
