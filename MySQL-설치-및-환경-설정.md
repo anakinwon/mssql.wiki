@@ -48,8 +48,11 @@ sudo systemctl enable mysql
 
 ```sql
 sudo mysql -u root -p
-mysql> create database om;
-mysql> show databases;
+create database om;
+create database oc;
+create database om_sink;
+create database oc_sink;
+show databases;
 ```
 
 - mysql에서 새로운 사용자 connect_dev 추가하고 om DB 사용 권한 할당
@@ -58,6 +61,9 @@ mysql> show databases;
 create user 'connect_dev'@'%' identified by '1111';
 # 데이터베이스 사용권한 부여
 grant all privileges on om.* to 'connect_dev'@'%' with grant option;
+grant all privileges on oc.* to 'connect_dev'@'%' with grant option;
+grant all privileges on om_sink.* to 'connect_dev'@'%' with grant option;
+grant all privileges on oc_sink.* to 'connect_dev'@'%' with grant option;
 
 flush privileges;
 ```
