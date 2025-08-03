@@ -106,7 +106,7 @@ sudo ufw enable
 > You can omit the password on the command line to be prompted to enter it.
 
 ```sh
-sqlcmd -S localhost -U SA -P '<YourPassword>'
+sqlcmd -S localhost -U SA -P 'SQLServer!@1234'
 ```
 
 
