@@ -50,9 +50,11 @@ sudo apt-get install mssql-tools unixodbc-dev
 ```sh
 sudo /opt/mssql/bin/mssql-conf setup
 ```
-password : 
-암호는 길이가 8자 이상이어야 하며 4가지 문자 집합인 영문 대문자, 영문 소문자, 숫자 및 기호 중 3가지를 포함해야 합니다.
-SQLServer!@1234
+- 암호설정 : 암호는 길이가 8자 이상이어야 하며 4가지 문자 집합인 영문 대문자, 영문 소문자, 숫자 및 기호 중 3가지를 포함해야 합니다.
+```sh
+password : SQLServer!@1234
+````
+
 
 - Optional: Add `/opt/mssql-tools/bin/` to your PATH environment variable in a bash shell.
 
@@ -61,9 +63,6 @@ To make `sqlcmd/bcp` accessible from the bash shell for login sessions, modify y
 ```sh
 echo 'export PATH="$PATH:/opt/mssql-tools/bin"' >> ~/.bashrc
 source ~/.bashrc
-# if your using ZSH Shell use this
-# echo 'export PATH="$PATH:/opt/mssql-tools/bin"' >> ~/.zshrc
-source ~/.zshrc
 ```
 
 
@@ -104,6 +103,7 @@ sudo ufw enable
 - SA stand for System Administrator
 
 > You can omit the password on the command line to be prompted to enter it.
+> 실행 안됨,, DBearver로 접속 할 것!
 
 ```sh
 sqlcmd -S localhost -U SA -P 'SQLServer!@1234'
