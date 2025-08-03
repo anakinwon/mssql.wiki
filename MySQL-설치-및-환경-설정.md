@@ -19,6 +19,20 @@ mysql --version
 sudo ufw allow mysql
 ```
 
+
+- mysql 접속IP 허용 (127.0.0.1 -> 0.0.0.0 로 변경하기)
+
+```bash
+cd /etc/mysql/mysql.conf.d
+
+sudo vi mysqld.cnf
+
+# localhost which is more compatible and is not less secure.
+bind-address            = 0.0.0.0
+
+```
+
+
 - mysql에 접속하여 mysql root password 변경
 
 ```bash
