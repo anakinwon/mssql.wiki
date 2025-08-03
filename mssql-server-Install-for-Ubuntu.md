@@ -22,6 +22,8 @@ wget -qO- https://packages.microsoft.com/keys/microsoft.asc | sudo apt-key add -
 
 ```sh
 wget -qO- https://packages.microsoft.com/config/ubuntu/18.04/prod.list | sudo tee /etc/apt/sources.list.d/msprod.list
+```
+```sh
 wget -qO- https://packages.microsoft.com/config/ubuntu/18.04/mssql-server-2019.list | sudo tee /etc/apt/sources.list.d/msprod.list
 ```
 
