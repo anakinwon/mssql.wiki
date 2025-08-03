@@ -3,6 +3,15 @@
 ## Install the SQL Server command-line tools
 
 
+- Update Ubuntu
+```sh
+sudo apt-get update
+sudo apt-get upgrade -y
+sudo reboot
+
+```
+
+
 - Import the public repository GPG keys.
 ```sh
 wget -qO- https://packages.microsoft.com/keys/microsoft.asc | sudo apt-key add -
