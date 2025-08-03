@@ -41,9 +41,7 @@ sudo apt-get update
 ```sh
 sudo apt-get install mssql-server
 ```
-```sh
-sudo apt-get install mssql-tools unixodbc-dev
-```
+
 
 -After the package installation finishes, run mssql-conf setup and follow the prompts to set the SA password and choose your edition.
 
